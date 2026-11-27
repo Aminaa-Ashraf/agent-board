@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { KeyRound, Play, Terminal } from "lucide-react";
 import { dispatchRun } from "@/app/actions";
 
 export function DispatchForm({ locked }: { locked: boolean }) {
@@ -13,27 +14,30 @@ export function DispatchForm({ locked }: { locked: boolean }) {
 
   return (
     <form action={action} className="composer">
+      <div className="lead">
+        <Terminal size={18} />
+      </div>
       <label className="field" style={{ margin: 0 }}>
-        Job
+        New job
         <textarea
           name="goal"
           required
           placeholder="Rename notes.txt to shop-key.txt"
           disabled={locked || pending}
         />
-      </label>
-      <div style={{ display: "grid", alignContent: "end", gap: 8 }}>
         {state?.error ? <p className="fault">{state.error}</p> : null}
-        {locked ? (
-          <a className="btn" href="/settings" style={{ display: "grid", placeItems: "center", textDecoration: "none" }}>
-            Add API key
-          </a>
-        ) : (
-          <button className="btn" type="submit" disabled={pending}>
-            {pending ? "Starting…" : "Run"}
-          </button>
-        )}
-      </div>
+      </label>
+      {locked ? (
+        <a className="btn" href="/settings">
+          <KeyRound size={16} />
+          Add API key
+        </a>
+      ) : (
+        <button className="btn" type="submit" disabled={pending}>
+          <Play size={16} fill="currentColor" />
+          {pending ? "Starting…" : "Run"}
+        </button>
+      )}
     </form>
   );
 }

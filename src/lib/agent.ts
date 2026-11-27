@@ -1,5 +1,7 @@
 import { createAnthropic } from "@ai-sdk/anthropic";
+import { createGoogle } from "@ai-sdk/google";
 import { createOpenAI } from "@ai-sdk/openai";
+import type { Provider } from "./types";
 import {
   generateText,
   stepCountIs,
@@ -11,9 +13,12 @@ import { decryptSecret } from "./crypto";
 import { listSandbox, readSandbox, writeSandbox } from "./sandbox";
 import { getRun, getSettings, patchRun, pushStep } from "./store";
 
-function modelFor(provider: "openai" | "anthropic", model: string, apiKey: string) {
+function modelFor(provider: Provider, model: string, apiKey: string) {
   if (provider === "anthropic") {
     return createAnthropic({ apiKey })(model);
+  }
+  if (provider === "google") {
+    return createGoogle({ apiKey })(model);
   }
   return createOpenAI({ apiKey })(model);
 }

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { Bot, KeyRound, LayoutGrid, ShieldCheck } from "lucide-react";
 
 export function Shell({
   title,
@@ -18,20 +19,25 @@ export function Shell({
     <div className="shell">
       <aside className="side">
         <Link href="/" className="brand">
-          <span className="mark" aria-hidden />
+          <span className="mark">
+            <Bot size={16} strokeWidth={2.2} />
+          </span>
           Agent Board
         </Link>
         <nav className="nav">
           <Link href="/" data-active={active === "board"}>
+            <LayoutGrid size={16} />
             Runs
           </Link>
           <Link href="/settings" data-active={active === "settings"}>
+            <KeyRound size={16} />
             API key
           </Link>
         </nav>
-        <p className="side-note">
-          Agents can read the sandbox. File writes wait for you.
-        </p>
+        <div className="side-foot">
+          <ShieldCheck size={16} />
+          File writes pause until you approve them. Sandbox only.
+        </div>
       </aside>
       <main className="main">
         <header className="top">
@@ -40,7 +46,7 @@ export function Shell({
             {subtitle ? <p>{subtitle}</p> : null}
           </div>
           <Link className={`pill ${keyOn ? "on" : ""}`} href="/settings">
-            <i />
+            <KeyRound size={14} />
             {keyOn ? "Key ready" : "Add API key"}
           </Link>
         </header>
